@@ -28,7 +28,6 @@ The Unraid integration provides:
 ### Advanced Topics
 - [User Scripts](User-Scripts) - Working with Unraid user scripts
 - [Automation Examples](Automation-Examples) - Example automations using the integration
-- [Security Considerations](Security-Considerations) - Important security best practices
 
 ## 🛠️ Quick Links
 
@@ -69,4 +68,3 @@ Check our [Change Log](https://github.com/domalab/ha-unraid/blob/main/CHANGELOG.
 
 ---
 
-*This integration is maintained by the community and is not officially associated with Lime Technology (Unraid).*
