@@ -12,9 +12,14 @@ There are two ways to specify the `entry_id`:
    ```
 
 2. **Multiple Unraid Instances**: Find the specific entry_id through Home Assistant
-   - Go to Settings -> Devices & Services -> Unraid -> Configure
+   - Go to Settings -> Devices & Services -> Unraid
+   - Click on your device entity
+   - Click on UNRAID under Device Info
    - The URL will show: `/config/integrations/integration/unraid_[entry_id]`
    - Use the ID after `unraid_` in your service calls
+
+  * Example URL: `/config/integrations/integration/unraid#config_entry/1234abcd5678efgh`
+  * Your entry_id would be: `1234abcd5678efgh`
 
 ## Execute Shell Command
 
