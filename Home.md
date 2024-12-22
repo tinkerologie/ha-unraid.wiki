@@ -24,6 +24,7 @@ The Unraid integration provides:
 - [Available Sensors](Available-Sensors) - List of all available sensors and their meanings
 - [Service Commands](How-to-Use-Unraid-Service-Commands) - Guide to executing commands and scripts
 - [Docker Management](Docker-Management) - How to control Docker containers
+- [Docker Insights (Beta)](Docker-Insights-Beta) - How to use Docker Insights
 - [VM Control](VM-Control) - Managing Virtual Machines
 
 ### Advanced Topics
