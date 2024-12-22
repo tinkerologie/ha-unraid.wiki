@@ -6,15 +6,21 @@ This guide explains how to use the Docker Insights feature on your Unraid server
 
 Follow these steps first before enabling the Docker Insights feature otherwise it wont work.
 
-1. Go to UNRAID APPS and search for dockersocket container from tecnativa and install on your UNRAID server.
-2. Configure dockersocket container network settings to use host network.
+1. Go to UNRAID APPS tab and search for dockersocket container and install on your UNRAID server.
+
+![Screenshot 2024-12-23 at 8 35 14 am](https://github.com/user-attachments/assets/b2d4c5f0-3f5b-4c6d-89fa-8a392ace9d24)
+
+2. Configure dockersocket container network settings to use host network and leave other settings as-is
+
+![Screenshot 2024-12-23 at 8 38 30 am](https://github.com/user-attachments/assets/5517e200-2ca6-45bf-b881-02d9708e18f2)
+
 3. Go to UNRAID Integration, Configure and enable the Docker Insights feature.
 
 Once enabled the docker insights will initialise and depending on your system and network takes about a minute to create a new device called Unraid Docker. This contains all the diagnostic entities for the containers.
 
 ## What is monitored
 
-| Monitored Conditions              | Description                     | Unit  |
+| Attributes                        | Description                     | Unit  |
 | --------------------------------- | ------------------------------- | ----- |
 | version                           | Docker version                  | -     |
 | containers_total                  | Total number of containers      | -     |
