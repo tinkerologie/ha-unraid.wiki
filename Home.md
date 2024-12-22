@@ -7,6 +7,7 @@ This wiki provides documentation for the Home Assistant Unraid integration, whic
 The Unraid integration provides:
 - System monitoring (CPU, memory, disk usage)
 - Temperature sensors
+- System fan sensors
 - Docker container management
 - VM control
 - Command execution capabilities
