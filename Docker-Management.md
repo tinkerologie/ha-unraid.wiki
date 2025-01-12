@@ -34,7 +34,7 @@ target:
 # Using service call
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "docker start plex"
 ```
 
@@ -48,7 +48,7 @@ target:
 # Using service call
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "docker stop plex"
 ```
 
@@ -58,7 +58,7 @@ data:
 ```yaml
 service: unraid.execute_in_container
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   container: "plex"
   command: "ls -l /config"
   detached: false
@@ -100,7 +100,7 @@ condition:
 action:
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "docker container ls -q | xargs -r docker update"
 ```
 
@@ -113,7 +113,7 @@ trigger:
 action:
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "docker system prune -f"
 ```
 
@@ -128,7 +128,7 @@ Monitor container status through the switch entity's state:
 ```yaml
 service: unraid.execute_in_container
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   container: "plex"
   command: "tail -n 100 /config/Plex Media Server/Logs/Plex Media Server.log"
 ```
