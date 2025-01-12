@@ -37,7 +37,7 @@ condition:
 action:
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "/usr/local/sbin/move_to_array.sh"
   - service: notify.notify
     data:
@@ -67,7 +67,7 @@ action:
         Please check system cooling.
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "echo 'High temperature warning' >> /var/log/temperature_alerts.log"
 ```
 
@@ -116,7 +116,7 @@ condition:
 action:
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "docker container ls -q | xargs -r docker update"
   - service: notify.notify
     data:
@@ -140,7 +140,7 @@ condition:
 action:
   - service: unraid.execute_user_script
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       script_name: "backup_appdata.sh"
       background: true
   - service: notify.notify
@@ -164,7 +164,7 @@ condition: []
 action:
   - service: unraid.execute_user_script
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       script_name: "monthly_maintenance.sh"
       background: true
   - service: notify.notify
@@ -190,7 +190,7 @@ action:
       minutes: 5
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "/usr/local/sbin/start_array.sh"
 ```
 
@@ -217,7 +217,7 @@ action:
       message: "Initiating safe shutdown of Unraid server"
   - service: unraid.execute_command
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       command: "shutdown -h now"
 ```
 
