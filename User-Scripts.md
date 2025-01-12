@@ -150,7 +150,7 @@ log_message "Media organization completed"
 ```yaml
 service: unraid.execute_user_script
 data:
-  entry_id: "192.168.1.10"  # Your Unraid IP/hostname
+  entry_id: "1234abcd5678efgh"
   script_name: "backup_appdata.sh"
   background: false
 ```
@@ -159,7 +159,7 @@ data:
 ```yaml
 service: unraid.execute_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "organize_media.sh"
   background: true
 ```
@@ -168,7 +168,7 @@ data:
 ```yaml
 service: unraid.stop_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "backup_appdata.sh"
 ```
 
@@ -188,7 +188,7 @@ condition:
 action:
   - service: unraid.execute_user_script
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       script_name: "backup_appdata.sh"
       background: true
   - service: notify.notify
@@ -207,7 +207,7 @@ trigger:
 action:
   - service: unraid.execute_user_script
     data:
-      entry_id: "192.168.1.10"
+      entry_id: "1234abcd5678efgh"
       script_name: "organize_media.sh"
       background: true
 ```
