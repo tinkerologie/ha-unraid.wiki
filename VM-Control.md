@@ -34,7 +34,7 @@ target:
 # Using service call
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "virsh start windows10"
 ```
 
@@ -48,7 +48,7 @@ target:
 # Using service call
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "virsh shutdown windows10"
 ```
 
@@ -124,7 +124,7 @@ Monitor VM status through the switch entity's state:
 ```yaml
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "virsh list --all"
 ```
 
@@ -156,7 +156,7 @@ data:
 ```yaml
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "virsh destroy windows10"
 ```
 
@@ -164,7 +164,7 @@ data:
 ```yaml
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "virsh dominfo windows10"
 ```
 
