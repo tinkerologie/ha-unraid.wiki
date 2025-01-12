@@ -4,14 +4,9 @@ This document provides examples and usage information for the Unraid integration
 
 ## Finding Your Config Entry ID
 
-There are two ways to specify the `entry_id`:
+To specify the `entry_id`:
 
-1. **Single Unraid Instance**: Use your Unraid server's IP address or hostname
-   ```yaml
-   entry_id: "192.168.1.10"  # Your Unraid IP or hostname
-   ```
-
-2. **Multiple Unraid Instances**: Find the specific entry_id through Home Assistant
+Find the specific entry_id through Home Assistant
    - Go to Settings -> Devices & Services -> Unraid
    - Click on your device entity
    - Click on UNRAID under Device Info
@@ -28,7 +23,7 @@ The `unraid.execute_command` service executes shell commands directly on your Un
 ### Service Data
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| entry_id | string | Yes | Your Unraid IP/hostname |
+| entry_id | string | Yes | Your Unraid Config Entry ID |
 | command | string | Yes | The shell command to execute |
 
 ### Examples
@@ -37,25 +32,25 @@ The `unraid.execute_command` service executes shell commands directly on your Un
 # List contents of user share directory
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "ls -l /mnt/user/"
 
 # Check system disk space
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "df -h"
 
 # View last 50 lines of system log
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "tail -n 50 /var/log/syslog"
 
 # Check array status
 service: unraid.execute_command
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   command: "cat /proc/mdstat"
 ```
 
@@ -66,7 +61,7 @@ The `unraid.execute_in_container` service executes commands inside Docker contai
 ### Service Data
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| entry_id | string | Yes | Your Unraid IP/hostname |
+| entry_id | string | Yes | Your Unraid Config Entry ID |
 | container | string | Yes | Docker container name |
 | command | string | Yes | Command to execute |
 | detached | boolean | No | Run in detached mode (default: false) |
@@ -77,21 +72,21 @@ The `unraid.execute_in_container` service executes commands inside Docker contai
 # Check Plex Media Server logs
 service: unraid.execute_in_container
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   container: "plex"
   command: "tail -n 50 /config/Plex Media Server/Logs/Plex Media Server.log"
 
 # Restart Nginx process in container
 service: unraid.execute_in_container
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   container: "nginx"
   command: "nginx -s reload"
 
 # Run database backup in background
 service: unraid.execute_in_container
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   container: "mariadb"
   command: "mysqldump -u root -p[password] --all-databases > /backup/full-backup.sql"
   detached: true
@@ -104,7 +99,7 @@ The `unraid.execute_user_script` service runs scripts from your Unraid user scri
 ### Service Data
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| entry_id | string | Yes | Your Unraid IP/hostname |
+| entry_id | string | Yes | Your Unraid Config Entry ID |
 | script_name | string | Yes | Script filename |
 | background | boolean | No | Run in background (default: false) |
 
@@ -114,20 +109,20 @@ The `unraid.execute_user_script` service runs scripts from your Unraid user scri
 # Run backup script
 service: unraid.execute_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "backup_appdata.sh"
 
 # Start media organization in background
 service: unraid.execute_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "organize_media.sh"
   background: true
 
 # Run maintenance script
 service: unraid.execute_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "monthly_maintenance.sh"
 ```
 
@@ -138,7 +133,7 @@ The `unraid.stop_user_script` service stops running user scripts.
 ### Service Data
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| entry_id | string | Yes | Your Unraid IP/hostname |
+| entry_id | string | Yes | Your Unraid Config Entry ID |
 | script_name | string | Yes | Script filename to stop |
 
 ### Examples
@@ -147,13 +142,13 @@ The `unraid.stop_user_script` service stops running user scripts.
 # Stop backup script
 service: unraid.stop_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "backup_appdata.sh"
 
 # Stop media organization script
 service: unraid.stop_user_script
 data:
-  entry_id: "192.168.1.10"
+  entry_id: "1234abcd5678efgh"
   script_name: "organize_media.sh"
 ```
 
