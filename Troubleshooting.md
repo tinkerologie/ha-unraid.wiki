@@ -134,6 +134,70 @@ This guide helps you diagnose and resolve common issues with the Home Assistant 
 3. Test script manually on Unraid
 4. Check script syntax
 
+### SSH Session Log Spam
+Users may notice frequent SSH session logs in their Unraid system logs coming from Home Assistant. These logs are normal and indicate the integration is working properly, but can fill up logs quickly. Here's how to suppress them:
+
+**Solutions**:
+1. Install the User Scripts plugin from Community Applications
+2. Create a new script in User Scripts
+3. Copy the following code (replace 192.168.10.1 with your Home Assistant IP):
+
+```bash
+#!/bin/bash
+echo "Starting SSH log suppression script..."
+
+# Create rsyslog config with additional rules
+cat > /etc/rsyslog.d/00-ha-ssh.conf << 'EOF'
+# Filter SSH messages with IP and port
+:msg,contains,"192.168.10.1 port" stop
+
+# Filter session opened/closed messages
+:msg,contains,"pam_unix(sshd:session): session opened" stop
+:msg,contains,"pam_unix(sshd:session): session closed" stop
+
+# Filter User child messages
+:msg,contains,"User child is on pid" stop
+
+# Original session messages filter
+:msg,contains,"sshd-session[" stop
+EOF
+
+# Set permissions
+chmod 644 /etc/rsyslog.d/00-ha-ssh.conf
+
+echo "Config file created with content:"
+cat /etc/rsyslog.d/00-ha-ssh.conf
+
+# Full restart of rsyslog
+echo "Performing full rsyslog restart..."
+/etc/rc.d/rc.rsyslogd stop
+sleep 2
+/etc/rc.d/rc.rsyslogd start
+sleep 2
+
+echo "Testing log messages..."
+logger -t TEST "Normal message should appear"
+
+echo "Script completed"
+```
+4. Save and run the script once
+
+#### Verification
+After running the script, check your syslog:
+
+```bash
+tail -f /var/log/syslog
+```
+You should no longer see SSH session messages from Home Assistant.
+
+#### Notes
+
+* Tested on Unraid version 7.0
+* This doesn't affect the functionality of the integration
+* Other system logs continue to work normally
+* The configuration persists across Unraid reboots
+* If you change your Home Assistant IP address, you'll need to run the script again with the new IP
+
 ## 🔍 Diagnostic Steps
 
 ### 1. Check Home Assistant Logs
